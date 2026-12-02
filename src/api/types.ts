@@ -13,7 +13,8 @@ export type Station = {
 	aliases: string[],
 	platformType: string,
 	exits: string[],
-	exitMap: Record<string, Car[][]>
+	exitMap: Record<string, Car[][]>,
+	notes: string
 }
 
 export type LineData = {

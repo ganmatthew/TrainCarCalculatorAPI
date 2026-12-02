@@ -76,6 +76,7 @@ export default function StationTable({ lineData }: StationTableProps) {
 						<th rowSpan={2}>Platform</th>
 						<th rowSpan={2}>Exits</th>
 						<th colSpan={2}>Exit Map</th>
+						<th rowSpan={2}>Notes</th>
 					</tr>
 					<tr>
 						<th>{directionA}</th>
@@ -87,6 +88,7 @@ export default function StationTable({ lineData }: StationTableProps) {
 						const exits = station.exits ?? [];
 						const directionMapA = station.exitMap?.[directionA];
 						const directionMapB = station.exitMap?.[directionB];
+						const notes = station.notes;
 						return (
 							<tr key={`${station.name}-${stationIndex}`}>
 								<td>{stationIndex}</td>
@@ -96,6 +98,7 @@ export default function StationTable({ lineData }: StationTableProps) {
 								<td>{formatExitValues(exits)}</td>
 								<td>{formatDirectionMap(directionMapA)}</td>
 								<td>{formatDirectionMap(directionMapB)}</td>
+								<td>{notes}</td>
 							</tr>
 						);
 					})}
