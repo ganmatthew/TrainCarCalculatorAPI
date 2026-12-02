@@ -173,6 +173,36 @@ class TrainCarsAPITest(unittest.TestCase):
         self.assertFalse(res["success"])
         self.assertEqual(res["code"], 400)
 
+    def test_taft_avenue_special_case_1(self):
+        res = get_train_cars({
+            "inputType": "index",
+            "line": "MRT3",
+            "origin": 0,
+            "destination": 12,
+            "exit": 0,
+            "carConfig": 3,
+            "priority": True,
+            "sender": "test"
+        }, USE_LOCAL)
+
+        self.assertTrue(res["success"])
+        self.assertTrue(res["result"]["nearestCars"] == [1,2])
+
+    def test_taft_avenue_special_case_2(self):
+        res = get_train_cars({
+            "inputType": "index",
+            "line": "MRT3",
+            "origin": 0,
+            "destination": 12,
+            "exit": 0,
+            "carConfig": 4,
+            "priority": True,
+            "sender": "test"
+        }, USE_LOCAL)
+
+        self.assertTrue(res["success"])
+        self.assertTrue(res["result"]["nearestCars"] == [1,2,3])
+
 if __name__ == "__main__":
     print(f"Running tests on {"local" if USE_LOCAL else "live"} deployment")
     unittest.main(verbosity=0)
