@@ -38,7 +38,7 @@
             "aliases": ["Cubao", "Araneta-Cubao"],
             "platformType": "Side",
             "exits": [
-              "Farmers Plaza North",
+              "Farmers Plaza North / General Roxas Avenue",
               "Farmers Plaza South / Farmers Market / Arayat Market"
             ],
             "exitMap": {
@@ -132,8 +132,9 @@
             "exits": [],
             "exitMap": {
               "north": [[]],
-              "south": [[1,2]]
-            }
+              "south": [[1,2,3]]
+            },
+            "notes": "3-car trains will return [1,2] while 4-car trains will return [1,2,3]."
           }
       ]
     }

@@ -29,10 +29,11 @@ function getTrainCarDiff(carArr: Car[], carConfig: Car) {
 }
 
 function filterAllowedTrainCars(carArr: Car[], numToRemove: Car, newNum: Car, minNum: Car, maxNum: Car) {
-	let updatedCars = [...new Set(
-		carArr.map(num => num === numToRemove ? newNum : num)
-	)];
-	return updatedCars.filter(num => (num >= minNum && num <= maxNum));
+    const updatedCars = carArr
+        .filter(num => !Number.isNaN(newNum) || num !== numToRemove)
+        .map(num => num === numToRemove ? newNum : num);
+
+    return [...new Set(updatedCars)].filter(num => num >= minNum && num <= maxNum);
 }
 
 function calculateTrainCar(
@@ -96,8 +97,10 @@ function calculateTrainCar(
             // const oldValue = carArr;
             carArr = filterAllowedTrainCars(carArr, 4, 3, 1, 3);
             // console.info(`Using 3-car config: Changed from ${oldValue} to ${carArr}`);
-        } else {
-            // console.info(`Using 3-car config: No changes made`);
+        }
+        // Special case: Taft Avenue must be [1,2,3] if 4-car and [1,2] if 3-car
+        if (line == "MRT-3" && destination.name === "Taft Avenue") {
+            carArr = filterAllowedTrainCars(carArr, 3, NaN, 1, 2);
         }
     } else if (carConfig === 4) {
         // console.info(`Using 4-car config: No changes made`);
@@ -117,7 +120,7 @@ function calculateTrainCar(
     // If priorityCar is not checked, car 1 must be removed
     if (!isLRT2 && !usePriorityCar) {
         if (carArr.includes(1)) {
-            const oldValue = carArr;
+            // const oldValue = carArr;
             carArr = filterAllowedTrainCars(carArr, 1, 2, 2, 4);
             // console.info(`Priority Car disabled: Changed from ${oldValue} to ${carArr}`);
         } else {

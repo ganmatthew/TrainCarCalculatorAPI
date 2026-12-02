@@ -5,51 +5,67 @@
  */
 
 /* You can override the default Infima variables here. */
+@import url('https://googleapis.com');
+
+@font-face {
+  font-family: 'Monaspace Neon';
+  src: url('/fonts/MonaspaceNeonVarVF[wght,wdth,slnt].ttf') format('ttf');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --ifm-color-primary: #325241;
-  --ifm-color-primary-dark: #2d4a3b;
-  --ifm-color-primary-darker: #2b4637;
-  --ifm-color-primary-darkest: #23392e;
-  --ifm-color-primary-light: #375a48;
-  --ifm-color-primary-lighter: #3a5e4b;
-  --ifm-color-primary-lightest: #416b55;
+  --ifm-font-family-base: 'Epilogue', system-ui, -apple-system, sans-serif;
+  --ifm-heading-font-family: 'Epilogue', system-ui, -apple-system, sans-serif;
+  --ifm-font-family-monospace: 'Monaspace Neon', monospace;
+
+  --ifm-color-primary: #00bd68;
+  --ifm-color-primary-dark: #00aa5d;
+  --ifm-color-primary-darker: #009653;
+  --ifm-color-primary-darkest: #006e3e;
+  --ifm-color-primary-light: #33c982;
+  --ifm-color-primary-lighter: #66d99d;
+  --ifm-color-primary-lightest: #99e6b9;
+  
   --ifm-background-color: #ffffff;
+
+  --ifm-table-border-color: var(--ifm-color-emphasis-200);
 
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 
-  --method-post-color: #3f9c6a;
-  --method-get-color: #3f7d9c;
+  --method-post-color: #33c982;
+  --method-get-color: #336fc9;
 }
+
 [data-theme='dark'] {
-  --ifm-color-primary: #98e1ba;
-  --ifm-color-primary-dark: #7bd8a6;
-  --ifm-color-primary-darker: #6cd49d;
-  --ifm-color-primary-darkest: #40c77f;
-  --ifm-color-primary-light: #b5eace;
-  --ifm-color-primary-lighter: #c4eed7;
-  --ifm-color-primary-lightest: #f0fbf5;
+  --ifm-color-primary: #33d98a;
+  --ifm-color-primary-dark: #2bc77d;
+  --ifm-color-primary-darker: #25b873;
+  --ifm-color-primary-darkest: #198f5b;
+  --ifm-color-primary-light: #59e2a0;
+  --ifm-color-primary-lighter: #80eab7;
+  --ifm-color-primary-lightest: #b3f2d2;
   --ifm-background-color: #202022;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 
-  --method-post-color: #2fe383;
-  --method-get-color: #2f9be3;
+  --method-post-color: #59e2a0;
+  --method-get-color: #599de2;
 }
 
- .navbar {
-    background-color: var(--ifm-navbar-background-color);
-    box-shadow: var(--ifm-navbar-shadow);
-    height: var(--ifm-navbar-height);
-    padding: var(--ifm-navbar-padding-vertical)var(--ifm-navbar-padding-horizontal);
-    display: flex
-  }
+.hero--primary {
+  --ifm-hero-background-color: var(--ifm-color-primary-lightest);
+  --ifm-hero-text-color: var(--ifm-font-color-base);
+}
+
+[data-theme='dark'] .hero--primary {
+  --ifm-hero-background-color: var(--ifm-color-primary-darkest);
+}
 
 /* Button animations */
 
 .button.button--secondary.button--lg {
-  background-color: var(--ifm-color-primary-darkest);
-  border: var(--ifm-button-border-width) solid var(--ifm-color-primary-darkest);
-  color: var(--ifm-font-color-base-inverse);
   transition: transform 150ms ease-in-out;
 }
 
